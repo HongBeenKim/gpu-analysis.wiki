@@ -1,1 +1,2 @@
-Welcome to the gpu-analysis wiki!
+GPGPU를 깊게 이해하기 위해서 이것저것 실험해보는 repository 입니다.  
+이 wiki는 실험 계획이나 결과, 그에 대한 해석 등을 기록하는 용도입니다. 
