@@ -43,3 +43,8 @@ GPU의 global memory는 access latency가 길기 때문에 데이터 접근 시
 
 ## 실험 결과
 ![수행 시간 비율 - 행렬 크기 그래프](https://github.com/HongBeenKim/gpu-analysis/blob/main/image/mps_result.png)
+
+## 결과 해석
+전체적인 패턴은 이전 실험과 비슷하게 나타납니다.  
+추가로 Computing Time Ratio가 급감하는 지점들에서는 그렇지 않은 지점들과 다르게  
+행렬의 각 axis에 대한 dimension이 8의 배수인 것을 확인했습니다.  
