@@ -42,7 +42,7 @@ GPU의 global memory는 access latency가 길기 때문에 데이터 접근 시
 이번에는 Nvidia MPS (Multi-Process Service) daemon을 띄워 놓고 하나의 kernel을 실행하는 프로세스 두 개를 동시에 실행했습니다. 
 
 ## 실험 결과
-![수행 시간 비율 - 행렬 크기 그래프](https://github.com/HongBeenKim/gpu-analysis/blob/main/image/mps_result.png)
+![수행 시간 비율 - 행렬 크기 그래프](https://github.com/HongBeenKim/gpu-analysis/blob/main/image/mps_result.png)   
 
 ## 결과 해석
 전체적인 패턴은 이전 실험과 비슷하게 나타납니다.  
