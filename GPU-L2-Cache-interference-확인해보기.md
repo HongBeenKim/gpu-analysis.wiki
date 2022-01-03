@@ -1,5 +1,4 @@
-GPU L2 Cache interference 확인해보기
-================================
+# 2021.12.24.
 GPU의 global memory는 access latency가 길기 때문에 데이터 접근 시 캐싱이 이루어집니다.  
 캐시 사이즈가 유한하기 때문에, 다른 kernel과 캐시를 나눠 쓰게 되면 수행 시간이 증가할 것으로 예상됩니다.  
 실제로 그런 영향이 있는지 확인해보기 위해서 간단한 실험을 해봤습니다. 
@@ -37,3 +36,10 @@ GPU의 global memory는 access latency가 길기 때문에 데이터 접근 시
 행렬 크기가 약 1.5 MB일 때까지는 수행 시간 비율이 1에 가깝다가 그 이후로는 점차 증가하는 모습을 보입니다.  
 실험에 사용된 RTX 3090의 L2 cache 크기가 6 MB이고, 한 kernel당 같은 크기의 matrix 세 개에 접근하기 때문인 것으로 보입니다.  
 행렬 크기가 제곱수일 때에는 비율이 갑자기 급감하는 양상을 보이는데, 이에 대한 이유는 아직 생각 중입니다. 
+
+# 2022.01.03.
+이전 실험에서는 하나의 프로세스에서 두 개의 kernel을 실행했다면,  
+이번에는 Nvidia MPS (Multi-Process Service) daemon을 띄워 놓고 하나의 kernel을 실행하는 프로세스 두 개를 동시에 실행했습니다. 
+
+## 실험 결과
+![수행 시간 비율 - 행렬 크기 그래프](https://github.com/HongBeenKim/gpu-analysis/blob/main/image/mps_result.png)
