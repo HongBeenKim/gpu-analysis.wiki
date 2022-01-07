@@ -32,7 +32,7 @@ GPU의 global memory는 access latency가 길기 때문에 데이터 접근 시
 ## 실험 결과
 ![수행 시간 비율 - 행렬 크기 그래프](https://github.com/HongBeenKim/gpu-analysis/blob/main/image/cache_result_2.png)
 
-## 결과 해석
+## 해석
 행렬 크기가 약 1.5 MB일 때까지는 수행 시간 비율이 1에 가깝다가 그 이후로는 점차 증가하는 모습을 보입니다.  
 실험에 사용된 RTX 3090의 L2 cache 크기가 6 MB이고, 한 kernel당 같은 크기의 matrix 세 개에 접근하기 때문인 것으로 보입니다.  
 행렬 크기가 제곱수일 때에는 비율이 갑자기 급감하는 양상을 보이는데, 이에 대한 이유는 아직 생각 중입니다. 
@@ -44,10 +44,24 @@ GPU의 global memory는 access latency가 길기 때문에 데이터 접근 시
 ## 실험 결과
 ![수행 시간 비율 - 행렬 크기 그래프](https://github.com/HongBeenKim/gpu-analysis/blob/main/image/mps_result.png)   
 
-## 결과 해석
+## 해석
 전체적인 패턴은 이전 실험과 비슷하게 나타납니다.  
 추가로 Computing Time Ratio가 급감하는 지점들에서는 그렇지 않은 지점들과 다르게  
 행렬의 각 axis에 대한 dimension이 8의 배수인 것을 확인했습니다.  
+
+# 2022.01.07.
+A100 GPU + MIG 환경으로 넘어왔습니다.  
+한 개의 1g.5gb 인스턴스에서 kernel 두 개를 실행해본 뒤에,  
+두 개의 1g.5gb 인스턴스에서 각각 한 개의 kernel을 실행해봤습니다.  
+1g.5gb 인스턴스의 L2 cache size는 5 MB 입니다. 
+
+## 실험 결과
+아래 Data 링크의 MIG single inst. 시트와 MIG separate inst. 시트에서 확인할 수 있습니다.  
+
+## 해석
+한 개의 인스턴스에서 두 kernel을 실행한 경우 computing time ratio가 증가하는 구간이 확인되지만,  
+두 개의 인스턴스에서 각각 실행한 경우는 뚜렷하게 확인되지 않습니다.  
+인스턴스별로 cache가 격리되어있기 때문인 것으로 생각됩니다. 
 
 # Data
 https://docs.google.com/spreadsheets/d/1Vi0IHPs4CpMr6sqhDMueUU6zeW5I95QXXCPHAedYt5I/edit?usp=sharing
