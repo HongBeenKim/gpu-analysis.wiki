@@ -63,5 +63,9 @@ A100 GPU + MIG 환경으로 넘어왔습니다.
 두 개의 인스턴스에서 각각 실행한 경우는 뚜렷하게 확인되지 않습니다.  
 인스턴스별로 cache가 격리되어있기 때문인 것으로 생각됩니다. 
 
+## 의문점
+두 개의 인스턴스를 사용한 경우 행렬 크기가 2000 KB를 넘어가는 순간부터  
+computing time ratio에 fluctuation이 발생하는 이유가 무엇인지?
+
 # Data
 https://docs.google.com/spreadsheets/d/1Vi0IHPs4CpMr6sqhDMueUU6zeW5I95QXXCPHAedYt5I/edit?usp=sharing
