@@ -67,5 +67,22 @@ A100 GPU + MIG 환경으로 넘어왔습니다.
 두 개의 인스턴스를 사용한 경우 행렬 크기가 2000 KB를 넘어가는 순간부터  
 computing time ratio에 fluctuation이 발생하는 이유가 무엇인지?
 
+# 2022.01.14.
+지금까지 해 본 실험들 모두를 A100 GPU에서 다시 해봤습니다.  
+아래 표와 같은 조건으로 kernel 실행 시간을 측정했습니다.  
+|Measurement|Description|
+|--------|---|
+|baseline|1 instance, 1 process, 1 kernel|
+|stream|1 instance, 1 process, 2 kernel|
+|process|1 instance, 2 process, 각 process 마다 1 kernel|
+|instance|2 instance, 각 instance마다 1 process, 각 process 마다 1 kernel|
+
+>instance profile은 모두 1g.5gb 입니다.  
+>모든 조건에서 MPS daemon이 실행 중이었습니다.  
+>10회씩 측정한 후 그 평균을 사용했습니다. 
+
+## 실험 결과
+아래 Data 링크의 A100_All 시트에서 확인할 수 있습니다.  
+
 # Data
 https://docs.google.com/spreadsheets/d/1Vi0IHPs4CpMr6sqhDMueUU6zeW5I95QXXCPHAedYt5I/edit?usp=sharing
