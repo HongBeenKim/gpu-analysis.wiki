@@ -14,7 +14,7 @@ instance 사이의 resource isolation이 이상적으로 이루어지는지 확�
 Nsight Compute 분석 결과
 ![](https://github.com/HongBeenKim/gpu-analysis/blob/main/image/mem_profile.png)  
 
-2번 단계와 4번 단계에서 측정한 시간은 각각 39993 ms와 39921 ms입니다.  
+2번 단계와 4번 단계에서 측정한 시간은 각각 39921 ms와 39993 ms입니다.  
 뚜렷한 차이는 확인되지 않습니다. 
 
 ### 2. 행렬이 비교적 작은 경우
