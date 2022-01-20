@@ -1,6 +1,6 @@
 # 2022.01.18.
 여러 개의 MIG instance가 동시에 memory intensive task를 수행할 때,  
-instance 사이의 resource isolation이 이상적으로 이루어지는지 확인하는 실험을 해보려고 합니다. 
+instance 사이의 memory access isolation이 이상적으로 이루어지는지 확인하는 실험을 해보려고 합니다. 
 
 ## 실험 설계
 1. A100 GPU에 7개의 1g.5gb 인스턴스를 할당합니다. 
