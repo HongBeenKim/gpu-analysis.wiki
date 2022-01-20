@@ -16,19 +16,19 @@ Nsight Compute kernel 분석 결과
 ![](https://github.com/HongBeenKim/gpu-analysis/blob/main/image/mem_profile_small.png)  
 
 2번 단계와 4번 단계에서 측정한 시간은 각각 `220 ms` 와 `155 ms` 입니다.  
-다른 instance가 함께 실행되고 있을 때 오히려 latency가 짧게 나타납니다.
 
 ### 2. 10000x10000 integer 행렬
 Nsight Compute kernel 분석 결과
 ![](https://github.com/HongBeenKim/gpu-analysis/blob/main/image/mem_profile_medium.png)  
 
 2번 단계와 4번 단계에서 측정한 시간은 각각 `5096 ms` 와 `5048 ms` 입니다.  
-뚜렷한 차이는 확인되지 않습니다.
 
 ### 3. 20000x20000 integer 행렬 (instance memory usage가 100%에 가까움)
 Nsight Compute kernel 분석 결과
 ![](https://github.com/HongBeenKim/gpu-analysis/blob/main/image/mem_profile.png)  
 
 2번 단계와 4번 단계에서 측정한 시간은 각각 `39921 ms` 와 `39993 ms` 입니다.  
-뚜렷한 차이는 확인되지 않습니다.  
+  
+행렬이 작은 경우에는 모든 instance에서 동시에 kernel이 실행될 때 오히려 latency가 짧습니다.  
+행렬이 큰 경우 latency에 뚜렷한 차이가 나타나지 않습니다. 
 
