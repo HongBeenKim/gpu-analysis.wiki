@@ -14,13 +14,13 @@ instance 사이의 resource isolation이 이상적으로 이루어지는지 확�
 Nsight Compute 분석 결과
 ![](https://github.com/HongBeenKim/gpu-analysis/blob/main/image/mem_profile.png)  
 
-2번 단계와 4번 단계에서 측정한 시간은 각각 39921 ms와 39993 ms입니다.  
+2번 단계와 4번 단계에서 측정한 시간은 각각 `39921 ms` 와 `39993 ms` 입니다.  
 뚜렷한 차이는 확인되지 않습니다. 
 
 ### 2. 행렬이 비교적 작은 경우
 Nsight Compute 분석 결과  
 ![](https://github.com/HongBeenKim/gpu-analysis/blob/main/image/mem_profile_small.png)  
 
-2번 단계와 4번 단계에서 측정한 시간은 각각 220 ms와 155 ms입니다.  
+2번 단계와 4번 단계에서 측정한 시간은 각각 `220 ms` 와 `155 ms` 입니다.  
 다른 instance가 함께 실행되고 있을 때 오히려 latency가 짧게 나타납니다. 
   
