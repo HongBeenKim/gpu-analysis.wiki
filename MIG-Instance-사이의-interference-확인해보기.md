@@ -25,7 +25,7 @@ Nsight Compute kernel 분석 결과
 2번 단계와 4번 단계에서 측정한 시간은 각각 `5096 ms` 와 `5048 ms` 입니다.  
 뚜렷한 차이는 확인되지 않습니다.
 
-### 3. 20000x20000 integer 행렬
+### 3. 20000x20000 integer 행렬 (instance memory usage가 100%에 가까움)
 Nsight Compute kernel 분석 결과
 ![](https://github.com/HongBeenKim/gpu-analysis/blob/main/image/mem_profile.png)  
 
