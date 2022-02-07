@@ -27,4 +27,5 @@ Single GPU stream을 사용하는 DL model의 computation graph를 수정해서 
 2-2. Static profiling: app 런타임 이전에 binary 파일을 분석해서 처음부터 최적의 GI를 선택한 후에 실행하기 (branch때문에 정확도가 떨어질 가능성은 없는지?)  
 3. Scheduling 단위  
 3-1. Kernel 단위 scheduling: App의 kernel submission API를 hooking해서 kernel 단위로 GI 할당 (app이 의도한 kernel submission 방식이 보존되지 않을 수 있음)  
-3-2. App 단위 scheduling: App 내부의 kernel submission 방식은 보존하고 app 단위로 GI 할당
+3-2. App 단위 scheduling: App 내부의 kernel submission 방식은 보존하고 app 단위로 GI 할당  
+3-3. Kernel launch api에서 GI를 선택할 수 있을 줄 알았는데, 아직은 지원 안함.. App 단위 스케줄링으로 할 수 밖에 없는듯
