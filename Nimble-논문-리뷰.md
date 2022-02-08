@@ -19,14 +19,3 @@ Single GPU stream을 사용하는 DL model의 computation graph를 수정해서 
 학습 및 추론의 최초 1회 iteration에서는 Stream Assignment Algorithm에서 만들어진 computation graph대로 GPU Task를 submit하면서 [CUDA Graph](https://developer.nvidia.com/blog/cuda-graphs/)에 기록합니다. CUDA Graph에는 scheduling overhead는 제외된 채로 GPU에서 일어난 computation만이 기록됩니다. 이 과정을 `pre-run`이라고 합니다.  
 다음 iteration부터는 기록된 CUDA Graph를 그대로 replay합니다.  
 따라서 scheduling overhead는 pre-run 단계에서 한 번만 발생합니다.  
-
-## General CUDA Application scheduling에 관해 고민해본 점들
-1. 딥러닝의 경우 정해진 워크로드가 계속 반복되는 특성이 있어서 scheduling 결과를 재활용할 수 있지만, general CUDA application은 그런 보장이 없음
-2. Profiling 전략  
-2-1. Dynamic profiling: [CUPTI](https://docs.nvidia.com/cupti/index.html)를 사용해서 app 런타임 초기에 살짝만 profiling해보고 나머지 런타임도 비슷한 패턴일거라고 가정하고 최적의 GI(GPU Instance)로 옮기기  
-2-2. Static profiling: app 런타임 이전에 binary 파일을 분석해서 처음부터 최적의 GI를 선택한 후에 실행하기 (branch때문에 정확도가 떨어질 가능성은 없는지?)  
-3. Scheduling 단위  
-3-1. Kernel 단위 scheduling: App의 kernel submission API를 hooking해서 kernel 단위로 GI 할당 (app이 의도한 kernel submission 방식이 보존되지 않을 수 있음)  
-3-2. App 단위 scheduling: App 내부의 kernel submission 방식은 보존하고 app 단위로 GI 할당  
-
-**Kernel launch api에서 GI를 선택할 수 있을 줄 알았는데, 아직은 지원 안함.. App 단위 스케줄링으로 할 수밖에 없을 듯**
