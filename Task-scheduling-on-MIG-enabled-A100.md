@@ -15,7 +15,7 @@ Dynamic profiling이 상대적으로 정확하지만, overhead가 크다고 알�
 의외로, kernel을 어떤 MIG instance에서 launch할지 선택할 수가 없다고 합니다.  
 `cudaSetDevice()` api가 있길래 당연히 이걸로 될 줄 알았는데 아직 MIG instance는 지원을 안 한다고 하네요..  
 추후 api 업데이트에서 지원할 가능성은 있다고 합니다.  
-(https://forums.developer.nvidia.com/t/how-to-use-cudasetdevice-to-select-devices-while-using-mig-on-a100/190283?u=user108088)
+(https://forums.developer.nvidia.com/t/how-to-use-cuda-visible-devices-for-mig-instances/195069)
 
 그래서 일단은 앞서 언급한 두 고민이 의미가 없어진 것 같습니다.  
 선택의 여지 없이 app 단위 스케줄링으로 결정해야겠네요.  
