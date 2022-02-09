@@ -4,7 +4,7 @@ App의 kernel launch api를 hooking해서 kernel별로 instance를 할당할 것
 Kernel별로 할당하는 편이 좀 더 섬세한 스케줄링이 가능하지 않겠나 생각이 듭니다. 
 
 ## Dynamic Profiling vs Static Profiling
-아래 두 가지 가정 하에 dynamic profiling이 낫겠다는 생각이 듭니다.  
+아래 두 가지 가정 하에 dynamic profiling이 낫다고 판단됩니다.  
 > 1. Kernel 단위 스케줄링 
 > 2. CUDA application들은 대체로 kernel을 여러 번 반복 실행함
 
