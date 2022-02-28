@@ -98,4 +98,4 @@ app4 (lavaMD)
 t_unbalanced: 33461 ms  
 t_balanced: 25584 ms
 
-load balance를 고려한 경우에서 모든 task가 끝나기까지의 시간이 약 24%정도 적게 측정되었습니다. 
+load balance를 고려한 경우 그렇지 않았을 때에 비해 모든 task가 끝나기까지의 시간이 약 24%정도 적게 측정되었습니다. 
