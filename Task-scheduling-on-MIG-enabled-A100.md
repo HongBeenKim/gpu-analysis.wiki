@@ -30,12 +30,13 @@ Latency-hiding뿐만 아니라, 여러 프로세스의 kernel들이 MPS 위에�
 
 가설을 검증해보기 위해서 위 논문에서 사용한 rodinia 벤치마크를 가지고 실험을 해봤습니다.  
 ### 실험 설계
-1. 1g.5gb instance 2개를 만들고, 각각에서 MPS daemon을 실행해 둡니다. 각 instance를 GI1, GI2라고 하겠습니다.  
+1. 1g.5gb instance 2개와 2g.5gb instance 1개를 만들고, 각각에서 MPS daemon을 실행해 둡니다. 각 instance를 GI1, GI2, GI3이라고 하겠습니다.  
 2. 4개의 서로 다른 app을 프로파일링해서 SM 사용률을 측정합니다. SM 사용률이 낮은 순서대로 app1, app2, app3, app4라고 하겠습니다.    
 3. GI1에서 app1과 app2를, GI2에서 app3과 app4를 동시에 launch하고 모든 app이 끝나기까지의 시간(t_unbalanced)을 측정합니다.  
 4. GI1에서 app1과 app4를, GI2에서 app2와 app3을 동시에 launch하고 모든 app이 끝나기까지의 시간(t_balanced)을 측정합니다.  
+5. GI3에서 4개의 app을 동시에 launch하고 모든 app이 끝나기까지의 시간(t_baseline)을 측정합니다.  
 ---
-**t_unbalanced를 측정하는 데 사용한 shell script**
+t_unbalanced를 측정하는 데 사용한 shell script
 ```sh
 #!/bin/bash
 GI1=MIG-6e5ecf1c-980b-53b4-b79e-df70177fd284
@@ -58,7 +59,7 @@ wait
 echo $((($(date +%s%N) - $ts)/1000000))
 ```
 
-**t_balanced를 측정하는 데 사용한 shell script**
+t_balanced를 측정하는 데 사용한 shell script
 ```sh
 #!/bin/bash
 GI1=MIG-6e5ecf1c-980b-53b4-b79e-df70177fd284
@@ -76,6 +77,28 @@ export CUDA_MPS_PIPE_DIRECTORY=/tmp/$GI2
     /home/dtb05045/gpu-rodinia/data/hotspot/temp_512 \
     /home/dtb05045/gpu-rodinia/data/hotspot/power_512 output.out &
 /home/dtb05045/gpu-rodinia/cuda/srad/srad_v1/srad 100000 0.5 502 458 &
+
+wait
+echo $((($(date +%s%N) - $ts)/1000000))
+```
+
+t_baseline를 측정하는 데 사용한 shell script
+```sh
+#!/bin/bash
+GI1=MIG-6e5ecf1c-980b-53b4-b79e-df70177fd284
+GI2=MIG-3234bc3b-83f3-5e3a-940e-d1c72da74e00
+GI3=MIG-7dd84563-1863-50f4-ad6d-1fcc76ecf77a
+
+ts=$(date +%s%N)
+
+export CUDA_VISIBLE_DEVICES=$GI3
+export CUDA_MPS_PIPE_DIRECTORY=/tmp/$GI3
+/home/dtb05045/gpu-rodinia/cuda/gaussian/gaussian -s 4096 > ga.log &
+/home/dtb05045/gpu-rodinia/cuda/srad/srad_v1/srad 100000 0.5 502 458 > srad.log &
+/home/dtb05045/gpu-rodinia/cuda/hotspot/hotspot 512 2 500000 \
+    /home/dtb05045/gpu-rodinia/data/hotspot/temp_512 \
+    /home/dtb05045/gpu-rodinia/data/hotspot/power_512 output.out > hotspot.log &
+/home/dtb05045/gpu-rodinia/cuda/lavaMD/lavaMD -boxes1d 60 > lavaMD.log &
 
 wait
 echo $((($(date +%s%N) - $ts)/1000000))
@@ -95,7 +118,22 @@ app4 (lavaMD)
 ![](https://github.com/HongBeenKim/gpu-analysis/blob/main/image/lmi.png?raw=true)
 
 ### 실행 시간 측정 결과  
-t_unbalanced: 33461 ms  
-t_balanced: 25584 ms
+t_baseline: 24792 ms  
+각 app별 실행 시간 (ms)
+|app1(gaussian)|app2(srad)|app3(hotspot)|app4(lavaMD)|
+|---:|---:|---:|---:|
+|12045|24698|20251|2972| 
+---
+t_unbalanced: 33333 ms  
+각 app별 실행 시간 (ms)
+|app1(gaussian)|app2(srad)|app3(hotspot)|app4(lavaMD)|
+|---:|---:|---:|---:|
+|20365|33258|16405|4835| 
+---
+t_balanced: 24721 ms  
+각 app별 실행 시간 (ms)
+|app1(gaussian)|app2(srad)|app3(hotspot)|app4(lavaMD)|
+|---:|---:|---:|---:|
+|23602|24544|18048|4891|
 
-load balance를 고려한 경우 그렇지 않았을 때에 비해 모든 task가 끝나기까지의 시간이 약 24%정도 적게 측정되었습니다. 
+load balance를 고려한 경우 그렇지 않았을 때에 비해 모든 task가 끝나기까지의 시간이 약 24%정도 적게 측정되었습니다. 그러나 2g.10gb instance에서 네 개의 app을 동시에 실행했을 때(즉 자원 격리를 안했을 때)와 거의 차이가 보이지 않습니다. app별 실행 시간도 자원 격리를 안했을 때 더 짧아지는 경향을 보입니다. 
