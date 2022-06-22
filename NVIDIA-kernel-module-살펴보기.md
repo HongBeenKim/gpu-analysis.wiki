@@ -45,7 +45,7 @@ echo 1 > tracing_on
 # Stop tracing 
 echo 0 > tracing_on
 ```
-`trace` 파일에 적힌 내용을 확인합니다. 내용이 너무 많아서 핵심적인 부분만 clip했습니다.  
+`trace` 파일에 적힌 내용을 확인합니다. 내용이 너무 많아서 핵심적인 부분만 clip 했습니다.  
 nv_alloc_pages 함수가 memory 할당에 관여하는 것으로 보입니다. 
 ```
 # tracer: function_graph
@@ -82,7 +82,8 @@ nv_alloc_pages 함수가 memory 할당에 관여하는 것으로 보입니다.
   67) ! 370.421 us  |          }
 ... skipped ...
 ```
-kernel module 소스 코드에서 nv_alloc_pages 함수를 검색합니다. 
+kernel module 소스 코드에서 nv_alloc_pages 함수를 검색합니다.  
+해당하는 소스 파일을 열어서 함수의 선언과 정의를 확인할 수 있습니다. 
 ```sh
 dtb05045@a1:~/open-gpu-kernel-modules$ grep -r 'nv_alloc_pages'
 kernel-open/common/inc/nv.h:NV_STATUS  NV_API_CALL  nv_alloc_pages           (nv_state_t *, NvU32, NvBool, NvU32, NvBool, NvBool, NvU64 *, void **);
